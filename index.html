@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vijay Rai | Developer Profile</title>
+  <script>
+    // Set the theme before rendering to avoid a flash on reload.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <style>
+    @property --glow-blue {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: #d9e5ff;
+    }
+
+    @property --glow-purple {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: #e6ddfa;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #506078;
+      --accent: #3455bd;
+      --badge: #edf1ff;
+      --line: #dce3ef;
+      --surface: #fff;
+      --background: #f0f4fa;
+      --glow-blue: #d9e5ff;
+      --glow-purple: #e6ddfa;
+      --badge-ink: #304c9e;
+      --badge-line: #dce3ff;
+      --linkedin: #0a66c2;
+      --leetcode: #a95308;
+      --avatar-start: #e4eaff;
+      --avatar-end: #c8d5ff;
+      --shadow: 0 1.5rem 4rem rgb(44 61 102 / 12%), 0 .25rem .75rem rgb(44 61 102 / 5%);
+      transition: --glow-blue .3s ease, --glow-purple .3s ease;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf2ff;
+      --muted: #bdc9df;
+      --accent: #a9beff;
+      --badge: #293758;
+      --line: #364560;
+      --surface: #1b263b;
+      --background: #101827;
+      --glow-blue: #203456;
+      --glow-purple: #30264b;
+      --badge-ink: #c3d1ff;
+      --badge-line: #41557d;
+      --linkedin: #79baff;
+      --leetcode: #ffb74c;
+      --avatar-start: #344974;
+      --avatar-end: #263758;
+      --shadow: 0 1.5rem 4rem rgb(0 0 0 / 32%), 0 .25rem .75rem rgb(0 0 0 / 20%);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 2.5rem 1.5rem;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 15%, var(--glow-blue) 0, transparent 42%),
+        radial-gradient(ellipse at 88% 85%, var(--glow-purple) 0, transparent 40%),
+        var(--background);
+      transition: color .3s ease, background-color .3s ease;
+    }
+
+    main {
+      width: min(100%, 38rem);
+      min-width: 0;
+    }
+
+    .profile {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.75rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .profile-banner {
+      position: relative;
+      height: 7rem;
+      background:
+        radial-gradient(circle at 78% 5%, rgb(255 255 255 / 24%) 0 18%, transparent 18.5%),
+        radial-gradient(circle at 90% 95%, rgb(255 255 255 / 15%) 0 25%, transparent 25.5%),
+        linear-gradient(120deg, #2949a3, #5869c7 55%, #8270c7);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 1rem;
+      right: 1rem;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .theme-toggle svg { width: 1.3rem; height: 1.3rem; }
+    .theme-toggle .moon, [data-theme="dark"] .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .moon { display: block; }
+
+    .profile-content {
+      padding: 0 2.5rem 2.5rem;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-header {
+      position: relative;
+      margin-top: -3rem;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 6.5rem;
+      height: 6.5rem;
+      border: .35rem solid var(--surface);
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--avatar-start), var(--avatar-end));
+      color: var(--badge-ink);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      margin-top: .8rem;
+      font-size: clamp(2rem, 6vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+
+    .title {
+      margin-top: .3rem;
+      color: var(--accent);
+      font-size: 1.125rem;
+      font-weight: 650;
+    }
+
+    .intro {
+      margin-top: 1rem;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .skills, .social {
+      margin-top: 1.75rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: .8rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .badges li {
+      max-width: 100%;
+      padding: .35rem .85rem;
+      border: 1px solid var(--badge-line);
+      border-radius: 999px;
+      background: var(--badge);
+      color: var(--badge-ink);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin: .8rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .5rem .9rem;
+      border: 1px solid var(--badge-line);
+      border-radius: .75rem;
+      background: var(--badge);
+      color: var(--badge-ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .social-link svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+    }
+
+    .linkedin-icon { color: var(--linkedin); }
+    .leetcode-icon { color: var(--leetcode); }
+
+    .social-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (hover: hover) {
+      .social-link:hover {
+        background: var(--surface);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+    }
+
+    .title, .intro {
+      transition: color .3s ease;
+    }
+
+    .skills, .social {
+      transition: border-color .3s ease;
+    }
+
+    .avatar {
+      transition: color .3s ease, border-color .3s ease;
+    }
+
+    .badges li {
+      transition: color .3s ease, background-color .3s ease, border-color .3s ease;
+    }
+
+    @media (max-width: 60rem) {
+      main { width: min(100%, 34rem); }
+      .profile-content { padding: 0 2rem 2rem; }
+    }
+
+    @media (max-width: 40rem) {
+      body { padding: 1.5rem 1rem; }
+      main { width: 100%; }
+      .profile { border-radius: 1.4rem; }
+      .profile-content { padding: 0 1.25rem 1.5rem; }
+      .profile-banner { height: 6rem; }
+      .theme-toggle { top: .75rem; right: .75rem; }
+      .avatar { width: 5.5rem; height: 5.5rem; }
+      .skills, .social { margin-top: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="profile-banner">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="profile-content">
+        <header class="profile-header">
+          <div class="avatar" aria-hidden="true">VR</div>
+          <h1 id="profile-name">Vijay Rai</h1>
+          <p class="title">Software Engineer | Full Stack Developer</p>
+        </header>
+        <p class="intro">I am a software engineer passionate about building scalable applications, solving engineering problems and creating seamless user experiences.</p>
+        <section class="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <ul class="badges">
+            <li>React Native</li>
+            <li>TypeScript</li>
+            <li>Node.js</li>
+          </ul>
+        </section>
+        <section class="social" aria-labelledby="social-heading">
+          <h2 id="social-heading">Social and Developer Links</h2>
+          <ul class="social-links">
+            <li>
+              <a class="social-link" href="https://github.com/vijjuu787" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .7a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.15-3.02-.11-.28-.5-1.43.11-2.98 0 0 .94-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98a4.34 4.34 0 0 1 1.15 3.02c0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .7Z"/>
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://www.linkedin.com/in/vijay-b7a7a9285/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+                <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="2"/>
+                  <path fill="#fff" d="M6 9h2.7v9H6zm1.35-4.2a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM10.5 9h2.6v1.23h.04a2.85 2.85 0 0 1 2.57-1.44c2.75 0 3.25 1.8 3.25 4.15V18h-2.7v-4.48c0-1.07-.02-2.45-1.49-2.45-1.5 0-1.73 1.17-1.73 2.37V18H10.5z"/>
+                </svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://leetcode.com/u/vijjuu/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile (opens in a new tab)">
+                <svg class="leetcode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m14 3-7.5 7.5a4.8 4.8 0 0 0 0 6.8l3.2 3.2a4.8 4.8 0 0 0 6.8 0l1.8-1.8M8.5 12h11"/>
+                </svg>
+                LeetCode
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const root = document.documentElement;
+
+    function syncThemeButton() {
+      themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      syncThemeButton();
+      try {
+        localStorage.setItem('profile-theme', theme);
+      } catch {
+        // The toggle still works when browser storage is unavailable.
+      }
+    });
+
+    syncThemeButton();
+    themeToggle.hidden = false;
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== 'profile-theme' && event.key !== null) return;
+      root.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+      syncThemeButton();
+    });
+  </script>
+</body>
+</html>
